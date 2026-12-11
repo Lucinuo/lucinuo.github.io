@@ -156,7 +156,8 @@ check(!home.includes("Featured product"), "home still uses public product market
 
 const publications = fs.readFileSync(path.join(root, "publications/index.html"), "utf8");
 check(publications.includes("formally published") && publications.includes("checked it"), "Publications does not prevent unverified records");
-check(publications.includes("No public publication records yet"), "Publications is missing the concise empty state");
+check(!publications.includes("No public publication records yet"), "Publications still shows the empty state alongside a published record");
+check(publications.includes('href="https://doi.org/10.1016/j.thromres.2026.109935"'), "Publications is missing the first article’s DOI link");
 check(!publications.includes("record-structure"), "Publications still exposes an internal record specification");
 
 const projects = fs.readFileSync(path.join(root, "projects/index.html"), "utf8");
