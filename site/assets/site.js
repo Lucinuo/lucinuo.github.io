@@ -89,6 +89,24 @@
     if (!getStored(themeKey) && !getStored(legacyThemeKey)) applyTheme(event.matches ? "dark" : "light", { persist: false });
   });
 
+  const researchLink = document.querySelector('.site-nav a[href="#my-research"]');
+  const homeLink = document.querySelector('.site-nav a[href="/"][aria-current="page"]');
+
+  if (homeLink && researchLink) {
+    const syncResearchLocation = () => {
+      if (window.location.hash === researchLink.hash) {
+        homeLink.removeAttribute("aria-current");
+        researchLink.setAttribute("aria-current", "location");
+      } else {
+        researchLink.removeAttribute("aria-current");
+        homeLink.setAttribute("aria-current", "page");
+      }
+    };
+
+    window.addEventListener("hashchange", syncResearchLocation);
+    syncResearchLocation();
+  }
+
   const menuButton = document.querySelector("[data-menu-button]");
   if (menuButton) {
     const compactNavigation = window.matchMedia("(max-width: 1080px)");
