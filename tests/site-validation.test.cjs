@@ -155,7 +155,9 @@ check(!home.includes("Storytelling Demo"), "home overpromises an interactive sto
 check(!home.includes("Featured product"), "home still uses public product marketing language");
 
 const publications = fs.readFileSync(path.join(root, "publications/index.html"), "utf8");
-check(publications.includes("formally published") && publications.includes("checked it"), "Publications does not prevent unverified records");
+const publicationsMain = publications.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+check(/^\s*<h1\b[^>]*>[\s\S]*?<\/h1>\s*<article\b/.test(publicationsMain), "Publications should lead with the first paper immediately after the page heading");
+check(/<\/article>[\s\S]*href="\/#my-research"/.test(publicationsMain), "Current research link should follow the publication record");
 check(!publications.includes("No public publication records yet"), "Publications still shows the empty state alongside a published record");
 check(publications.includes('href="https://doi.org/10.1016/j.thromres.2026.109935"'), "Publications is missing the first article’s DOI link");
 check(!publications.includes("record-structure"), "Publications still exposes an internal record specification");
